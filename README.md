@@ -12,7 +12,5 @@ Personal portfolio website showcasing my skills, projects, and contact informati
 - **GitHub Pages** — Deployment
 
 ## 📁 File Structure
-Perfect! Scroll down to the very bottom of the text, then paste this on a new line:
----
 
 📹 **Presentation Video:** [https://youtu.be/PbuLc0YXuSk?si=b8JSW5AmHteKjWq ]
