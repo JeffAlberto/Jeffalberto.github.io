@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeff Lawrence T. Alberto | Portfolio</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body{
+            line-height:1.6;
+            color:#333;
+        }
+        nav{
+            background:#222;
+            padding:15px 5%;
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:25px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+        nav a{
+            color:white;
+            text-decoration:none;
+        }
+        nav a:hover{
+            color:#ffc107;
+        }
+        section{
+            padding:60px 5%;
+        }
+        .hero{
+            background:#0f3057;
+            color:white;
+            text-align:center;
+            padding:80px 5%;
+        }
+        .hero h1{
+            font-size:2.2rem;
+            margin-bottom:10px;
+        }
+        .btn{
+            display:inline-block;
+            background:#ffc107;
+            color:#222;
+            padding:10px 20px;
+            border-radius:5px;
+            text-decoration:none;
+            margin:8px;
+            font-weight:bold;
+        }
+        h2{
+            text-align:center;
+            margin-bottom:35px;
+            font-size:1.8rem;
+        }
+        .project-card{
+            max-width:700px;
+            margin:25px auto;
+            padding:25px;
+            border:1px solid #ddd;
+            border-radius:12px;
+            box-shadow: 2px 2px 8px #00000015;
+        }
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <h1>Hi, I'm Jeff Lawrence T. Alberto</h1>
+    <p style="font-size:1.2rem; margin:12px 0;">BS Computer Science Student | Aspiring Developer</p>
+    <p style="max-width:650px; margin:0 auto 25px;">
+        I build simple, functional programs and web pages while continuously learning data structures and algorithms!
+    </p>
+    <a href="#projects" class="btn">View My Projects</a>
+    <a href="#resume" class="btn">Download Resume</a>
+    <a href="#contact" class="btn">Contact Me</a>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+    <h2>About Me</h2>
+    <div style="max-width:800px; margin:0 auto;">
+        <p>
+            I am a second‑year Bachelor of Science in Computer Science student at CATSU with a strong passion for software development and problem‑solving. Through my studies, I have built a solid foundation in programming logic, data structures, and algorithm design. I am proficient in C, C++, and Java -- languages I use to write clean, efficient, and maintainable code. Beyond assignments, I enjoy turning ideas into working programs and sharing what I build. I approach every project with curiosity and commitment, viewing challenges as opportunities to grow. My goal is to continue expanding my technical skills, contribute to meaningful solutions, and build a career in software development.
+        </p>
+        <br>
+        <h3>🎓 Educational Background</h3>
+        <p><strong>Bachelor of Science in Computer Science</strong></p>
+        <p>CATSU | Second Year | Expected Graduation: [YEAR]</p>
+        <br>
+        <h3>🎯 Purpose of this Portfolio</h3>
+        <p>
+            This portfolio was built to showcase my school projects, document my progress as a computer science student, and demonstrate the web development skills I learned inside CC104!
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#f7f7f7;">
+    <h2>My Skills</h2>
+    <div style="max-width:800px; margin:0 auto;">
+        <h3>💻 Programming Languages</h3>
+        <p>C++ | Java | C</p>
+        <br>
+        <h3>🌐 Web Development</h3>
+        <p>HTML5 | CSS3 | JavaScript</p>
+        <br>
+        <h3>🛠️ Tools & IDEs</h3>
+        <p>VS Code | OnlineGDB | Git & GitHub</p>
+        <br>
+        <h3>📚 Core Concepts</h3>
+        <p>Data Structures, Algorithms, Responsive Design, Debugging</p>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-card">
+        <h3>Archive Restoration (Linked List)</h3>
+        <p><strong>Problem:</strong> Organizing and restoring archived records efficiently using linked list data structure</p>
+        <p><strong>Tech Stack:</strong> C++</p>
+        <p><strong>Key Features:</strong> Pointer manipulation, adding records, deleting records, searching records</p>
+        <p><strong>Challenge I Faced:</strong> I had a hard time fixing memory leaks and broken node links during deletion</p>
+        <p><strong>What I Learned:</strong> Proper pointer handling is critical when working with linked lists!</p>
+        <a href="[PASTE YOUR GITHUB LINK HERE]" target="_blank">🔗 View Source Code</a>
+    </div>
+
+    <div class="project-card">
+        <h3>The Clockmaker's Shelf</h3>
+        <p><strong>Problem:</strong> Finding missing numbers efficiently using recursive binary search</p>
+        <p><strong>Tech Stack:</strong> C++</p>
+        <p><strong>Key Features:</strong> Recursion, binary search, fast searching for missing values</p>
+        <p><strong>Challenge I Faced:</strong> Recursion depth error and wrong midpoint calculation</p>
+        <p><strong>What I Learned:</strong> I need to carefully set my base case when writing recursive functions!</p>
+        <a href="[PASTE YOUR GITHUB LINK HERE]" target="_blank">🔗 View Source Code</a>
+    </div>
+
+    <div class="project-card">
+        <h3>CC104 Personal Portfolio Website</h3>
+        <p><strong>Problem:</strong> Create a fully responsive personal portfolio website for my CC104 final project</p>
+        <p><strong>Tech Stack:</strong> HTML5, CSS3</p>
+        <p><strong>Key Features:</strong> Responsive layout, functional navigation bar, semantic HTML structure</p>
+        <p><strong>Challenge I Faced:</strong> Overlapping elements and broken layout when viewed on mobile phones</p>
+        <p><strong>What I Learned:</strong> Using box‑sizing and media queries is very important to make websites responsive!</p>
+        <a href="https://github.com/JeffAlberto" target="_blank">🔗 View GitHub Repository</a>
+    </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" style="background:#f7f7f7;">
+    <h2>My Resume</h2>
+    <div style="max-width:800px; margin:0 auto; text-align:center;">
+        <p>You may download my complete resume here:</p>
+        <a href="[PASTE YOUR RESUME PDF LINK HERE]" target="_blank" class="btn">📄 Download Resume</a>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div style="max-width:800px; margin:0 auto;">
+        <p><strong>Full Name:</strong> Jeff Lawrence T. Alberto</p>
+        <p><strong>Email Address:</strong> Jefftejada935@gmail.com</p>
+        <p><strong>Contact Number:</strong> 09157704248</p>
+        <br>
+        <p>📧 Email: <a href="mailto:Jefftejada935@gmail.com">Jefftejada935@gmail.com</a></p>
+        <p>💻 GitHub: <a href="https://github.com/JeffAlberto" target="_blank">github.com/JeffAlberto</a></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Jeff Lawrence T. Alberto | CC104 Final Portfolio Project</p>
+</footer>
+
+</body>
+</html>
