@@ -4,205 +4,367 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeff Lawrence T. Alberto | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#e6004c',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body{
-            line-height:1.6;
-            color:#333;
-        }
-        nav{
-            background:#222;
-            padding:15px 5%;
-            position:sticky;
-            top:0;
-            z-index:100;
-        }
-        nav ul{
-            list-style:none;
-            display:flex;
-            gap:25px;
-            justify-content:center;
-            flex-wrap:wrap;
-        }
-        nav a{
-            color:white;
-            text-decoration:none;
-        }
-        nav a:hover{
-            color:#ffc107;
-        }
-        section{
-            padding:60px 5%;
-        }
-        .hero{
-            background:#0f3057;
-            color:white;
-            text-align:center;
-            padding:80px 5%;
-        }
-        .hero h1{
-            font-size:2.2rem;
-            margin-bottom:10px;
-        }
-        .btn{
-            display:inline-block;
-            background:#ffc107;
-            color:#222;
-            padding:10px 20px;
-            border-radius:5px;
-            text-decoration:none;
-            margin:8px;
-            font-weight:bold;
-        }
-        h2{
-            text-align:center;
-            margin-bottom:35px;
-            font-size:1.8rem;
-        }
-        .project-card{
-            max-width:700px;
-            margin:25px auto;
-            padding:25px;
-            border:1px solid #ddd;
-            border-radius:12px;
-            box-shadow: 2px 2px 8px #00000015;
-        }
-        footer{
-            background:#222;
-            color:white;
-            text-align:center;
-            padding:20px;
+        html { scroll-behavior: smooth; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-50 text-slate-800 font-sans antialiased">
 
-<!-- NAVIGATION BAR -->
-<nav>
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="profile.jpg" alt="Jeff" class="w-9 h-9 rounded-full object-cover border-2 border-accent">
+                    <span class="font-bold text-lg tracking-wide text-slate-900">JEFF<span class="text-accent">.</span></span>
+                </div>
 
-<!-- HERO SECTION -->
-<section id="home" class="hero">
-    <h1>Hi, I'm Jeff Lawrence T. Alberto</h1>
-    <p style="font-size:1.2rem; margin:12px 0;">BS Computer Science Student | Aspiring Developer</p>
-    <p style="max-width:650px; margin:0 auto 25px;">
-        I build simple, functional programs and web pages while continuously learning data structures and algorithms!
-    </p>
-    <a href="#projects" class="btn">View My Projects</a>
-    <a href="#resume" class="btn">Download Resume</a>
-    <a href="#contact" class="btn">Contact Me</a>
-</section>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#home" class="text-slate-600 hover:text-accent transition">HOME</a>
+                    <a href="#about" class="text-slate-600 hover:text-accent transition">ABOUT</a>
+                    <a href="#skills" class="text-slate-600 hover:text-accent transition">SKILLS</a>
+                    <a href="#projects" class="text-slate-600 hover:text-accent transition">PROJECTS</a>
+                    <a href="#hobbies" class="text-slate-600 hover:text-accent transition">HOBBIES</a>
+                    <a href="#contact" class="text-slate-600 hover:text-accent transition">CONTACT</a>
+                </div>
 
-<!-- ABOUT ME -->
-<section id="about">
-    <h2>About Me</h2>
-    <div style="max-width:800px; margin:0 auto;">
-        <p>
-            I am a second‑year Bachelor of Science in Computer Science student at CATSU with a strong passion for software development and problem‑solving. Through my studies, I have built a solid foundation in programming logic, data structures, and algorithm design. I am proficient in C, C++, and Java -- languages I use to write clean, efficient, and maintainable code. Beyond assignments, I enjoy turning ideas into working programs and sharing what I build. I approach every project with curiosity and commitment, viewing challenges as opportunities to grow. My goal is to continue expanding my technical skills, contribute to meaningful solutions, and build a career in software development.
-        </p>
-        <br>
-        <h3>🎓 Educational Background</h3>
-        <p><strong>Bachelor of Science in Computer Science</strong></p>
-        <p>CATSU | Second Year | Expected Graduation: [YEAR]</p>
-        <br>
-        <h3>🎯 Purpose of this Portfolio</h3>
-        <p>
-            This portfolio was built to showcase my school projects, document my progress as a computer science student, and demonstrate the web development skills I learned inside CC104!
-        </p>
-    </div>
-</section>
+                <!-- Mobile Button -->
+                <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2">
+                    <span class="w-6 h-0.5 bg-slate-800 transition-all duration-300"></span>
+                    <span class="w-6 h-0.5 bg-slate-800 transition-all duration-300"></span>
+                    <span class="w-6 h-0.5 bg-slate-800 transition-all duration-300"></span>
+                </button>
+            </div>
+        </div>
 
-<!-- SKILLS -->
-<section id="skills" style="background:#f7f7f7;">
-    <h2>My Skills</h2>
-    <div style="max-width:800px; margin:0 auto;">
-        <h3>💻 Programming Languages</h3>
-        <p>C++ | Java | C</p>
-        <br>
-        <h3>🌐 Web Development</h3>
-        <p>HTML5 | CSS3 | JavaScript</p>
-        <br>
-        <h3>🛠️ Tools & IDEs</h3>
-        <p>VS Code | OnlineGDB | Git & GitHub</p>
-        <br>
-        <h3>📚 Core Concepts</h3>
-        <p>Data Structures, Algorithms, Responsive Design, Debugging</p>
-    </div>
-</section>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="px-4 py-4 space-y-3 text-sm font-medium">
+                <a href="#home" class="block text-slate-600 hover:text-accent py-2">HOME</a>
+                <a href="#about" class="block text-slate-600 hover:text-accent py-2">ABOUT</a>
+                <a href="#skills" class="block text-slate-600 hover:text-accent py-2">SKILLS</a>
+                <a href="#projects" class="block text-slate-600 hover:text-accent py-2">PROJECTS</a>
+                <a href="#hobbies" class="block text-slate-600 hover:text-accent py-2">HOBBIES</a>
+                <a href="#contact" class="block text-slate-600 hover:text-accent py-2">CONTACT</a>
+            </div>
+        </div>
+    </nav>
 
-<!-- PROJECTS -->
-<section id="projects">
-    <h2>My Projects</h2>
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="hero-gradient py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                
+                <!-- Left Content -->
+                <div class="flex-1 text-center lg:text-left">
+                    <p class="text-accent font-semibold tracking-widest text-sm mb-4 uppercase">
+                        Welcome to my world
+                    </p>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-4">
+                        Hi, I'm <span class="text-accent">Jeff Alberto</span>
+                    </h1>
+                    
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-800 mb-6">
+                        Aspiring Developer & CS Student
+                    </h2>
+                    
+                    <p class="text-slate-500 text-lg leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+                        I build simple, functional programs and web pages while continuously learning data structures and algorithms. Passionate about clean code and solving real problems.
+                    </p>
 
-    <div class="project-card">
-        <h3>Archive Restoration (Linked List)</h3>
-        <p><strong>Problem:</strong> Organizing and restoring archived records efficiently using linked list data structure</p>
-        <p><strong>Tech Stack:</strong> C++</p>
-        <p><strong>Key Features:</strong> Pointer manipulation, adding records, deleting records, searching records</p>
-        <p><strong>Challenge I Faced:</strong> I had a hard time fixing memory leaks and broken node links during deletion</p>
-        <p><strong>What I Learned:</strong> Proper pointer handling is critical when working with linked lists!</p>
-        <a href="[PASTE YOUR GITHUB LINK HERE]" target="_blank">🔗 View Source Code</a>
-    </div>
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#projects" class="bg-accent hover:bg-pink-700 text-white font-semibold px-7 py-3.5 rounded-md transition shadow-md">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="border-2 border-slate-300 hover:border-accent hover:text-accent text-slate-700 font-semibold px-7 py-3.5 rounded-md transition">
+                            Contact Me
+                        </a>
+                    </div>
 
-    <div class="project-card">
-        <h3>The Clockmaker's Shelf</h3>
-        <p><strong>Problem:</strong> Finding missing numbers efficiently using recursive binary search</p>
-        <p><strong>Tech Stack:</strong> C++</p>
-        <p><strong>Key Features:</strong> Recursion, binary search, fast searching for missing values</p>
-        <p><strong>Challenge I Faced:</strong> Recursion depth error and wrong midpoint calculation</p>
-        <p><strong>What I Learned:</strong> I need to carefully set my base case when writing recursive functions!</p>
-        <a href="[PASTE YOUR GITHUB LINK HERE]" target="_blank">🔗 View Source Code</a>
-    </div>
+                    <!-- Social / Skills Icons -->
+                    <div class="flex flex-col sm:flex-row items-center gap-8 justify-center lg:justify-start">
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider mb-3">Find with me</p>
+                            <div class="flex gap-3">
+                                <a href="https://github.com/JeffAlberto" target="_blank" class="w-11 h-11 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition text-slate-600 hover:text-accent">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                                <a href="mailto:Jefftejada935@gmail.com" class="w-11 h-11 bg-white rounded-md shadow-sm flex items-center justify-center hover:shadow-md transition text-slate-600 hover:text-accent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider mb-3">Best skill on</p>
+                            <div class="flex gap-3">
+                                <div class="w-11 h-11 bg-white rounded-md shadow-sm flex items-center justify-center text-slate-600 font-bold text-sm">C++</div>
+                                <div class="w-11 h-11 bg-white rounded-md shadow-sm flex items-center justify-center text-slate-600 font-bold text-sm">Java</div>
+                                <div class="w-11 h-11 bg-white rounded-md shadow-sm flex items-center justify-center text-slate-600 font-bold text-xs">HTML</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="project-card">
-        <h3>CC104 Personal Portfolio Website</h3>
-        <p><strong>Problem:</strong> Create a fully responsive personal portfolio website for my CC104 final project</p>
-        <p><strong>Tech Stack:</strong> HTML5, CSS3</p>
-        <p><strong>Key Features:</strong> Responsive layout, functional navigation bar, semantic HTML structure</p>
-        <p><strong>Challenge I Faced:</strong> Overlapping elements and broken layout when viewed on mobile phones</p>
-        <p><strong>What I Learned:</strong> Using box‑sizing and media queries is very important to make websites responsive!</p>
-        <a href="https://github.com/JeffAlberto" target="_blank">🔗 View GitHub Repository</a>
-    </div>
-</section>
+                <!-- Right Photo -->
+                <div class="flex-shrink-0">
+                    <div class="relative">
+                        <div class="absolute -inset-3 bg-accent/10 rounded-2xl transform rotate-3"></div>
+                        <img src="profile.jpg" 
+                             alt="Jeff Lawrence T. Alberto" 
+                             class="relative w-72 h-80 sm:w-80 sm:h-96 object-cover rounded-2xl shadow-xl border-4 border-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- RESUME -->
-<section id="resume" style="background:#f7f7f7;">
-    <h2>My Resume</h2>
-    <div style="max-width:800px; margin:0 auto; text-align:center;">
-        <p>You may download my complete resume here:</p>
-        <a href="[PASTE YOUR RESUME PDF LINK HERE]" target="_blank" class="btn">📄 Download Resume</a>
-    </div>
-</section>
+    <!-- ==================== WHAT I DO / SKILLS ==================== -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <p class="text-accent font-semibold tracking-widest text-sm uppercase mb-2">Features</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">What I Do</h2>
+            </div>
 
-<!-- CONTACT -->
-<section id="contact">
-    <h2>Contact Me</h2>
-    <div style="max-width:800px; margin:0 auto;">
-        <p><strong>Full Name:</strong> Jeff Lawrence T. Alberto</p>
-        <p><strong>Email Address:</strong> Jefftejada935@gmail.com</p>
-        <p><strong>Contact Number:</strong> 09157704248</p>
-        <br>
-        <p>📧 Email: <a href="mailto:Jefftejada935@gmail.com">Jefftejada935@gmail.com</a></p>
-        <p>💻 GitHub: <a href="https://github.com/JeffAlberto" target="_blank">github.com/JeffAlberto</a></p>
-    </div>
-</section>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center text-accent text-2xl mb-5 group-hover:bg-accent group-hover:text-white transition">
+                        💻
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Programming</h3>
+                    <p class="text-slate-500 leading-relaxed mb-4">
+                        Writing clean and efficient code using C, C++, and Java. Strong foundation in logic and problem-solving.
+                    </p>
+                    <span class="text-accent font-medium">→</span>
+                </div>
 
-<footer>
-    <p>© 2026 Jeff Lawrence T. Alberto | CC104 Final Portfolio Project</p>
-</footer>
+                <!-- Card 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center text-accent text-2xl mb-5 group-hover:bg-accent group-hover:text-white transition">
+                        🌐
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Web Development</h3>
+                    <p class="text-slate-500 leading-relaxed mb-4">
+                        Building responsive websites using HTML5, CSS3, JavaScript, and modern frameworks like Tailwind CSS.
+                    </p>
+                    <span class="text-accent font-medium">→</span>
+                </div>
 
+                <!-- Card 3 -->
+                <div class="bg-gray-50 p-8 rounded-2xl hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center text-accent text-2xl mb-5 group-hover:bg-accent group-hover:text-white transition">
+                        📚
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Data Structures</h3>
+                    <p class="text-slate-500 leading-relaxed mb-4">
+                        Implementing linked lists, binary search, recursion, and other core algorithms with focus on efficiency.
+                    </p>
+                    <span class="text-accent font-medium">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-accent font-semibold tracking-widest text-sm uppercase mb-2">About</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">About Me</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 sm:p-10 shadow-sm">
+                <p class="text-slate-600 leading-relaxed text-lg mb-6">
+                    I am a second-year Bachelor of Science in Computer Science student at 
+                    <strong class="text-slate-800">Catanduanes State University (CATSU)</strong> 
+                    with a strong passion for software development and problem-solving. Through my studies, 
+                    I have built a solid foundation in programming logic, data structures, and algorithm design.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-lg mb-8">
+                    Beyond assignments, I enjoy turning ideas into working programs and sharing what I build. 
+                    I approach every project with curiosity and commitment, viewing challenges as opportunities to grow. 
+                    My goal is to continue expanding my technical skills and build a career in software development.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-6 pt-6 border-t border-gray-100">
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-1">Education</h4>
+                        <p class="text-slate-600">BS Computer Science</p>
+                        <p class="text-slate-500 text-sm">CATSU · Expected 2028</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-1">Focus</h4>
+                        <p class="text-slate-600">Software Development</p>
+                        <p class="text-slate-500 text-sm">Algorithms & Web Technologies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <p class="text-accent font-semibold tracking-widest text-sm uppercase mb-2">Portfolio</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">My Projects</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="bg-gray-50 rounded-2xl p-7 sm:p-8 hover:shadow-md transition border border-gray-100">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+                        <h3 class="text-xl font-bold text-slate-900">Archive Restoration (Linked List)</h3>
+                        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">C++</span>
+                    </div>
+                    <div class="space-y-2 text-slate-600">
+                        <p><strong class="text-slate-800">Problem:</strong> Organizing and restoring archived records efficiently using a linked list data structure.</p>
+                        <p><strong class="text-slate-800">Key Features:</strong> Pointer manipulation, adding / deleting / searching records</p>
+                        <p><strong class="text-slate-800">Challenge:</strong> Fixing memory leaks and broken node links during deletion.</p>
+                        <p><strong class="text-slate-800">Learned:</strong> Proper pointer handling is critical when working with linked lists.</p>
+                    </div>
+                    <a href="https://github.com/JeffAlberto" target="_blank" class="inline-flex items-center gap-1 mt-5 text-accent font-medium hover:underline">
+                        View on GitHub <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-gray-50 rounded-2xl p-7 sm:p-8 hover:shadow-md transition border border-gray-100">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+                        <h3 class="text-xl font-bold text-slate-900">The Clockmaker's Shelf</h3>
+                        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">C++</span>
+                    </div>
+                    <div class="space-y-2 text-slate-600">
+                        <p><strong class="text-slate-800">Problem:</strong> Finding missing numbers efficiently using recursive binary search.</p>
+                        <p><strong class="text-slate-800">Key Features:</strong> Recursion, binary search, fast searching for missing values</p>
+                        <p><strong class="text-slate-800">Challenge:</strong> Recursion depth error and wrong midpoint calculation.</p>
+                        <p><strong class="text-slate-800">Learned:</strong> Carefully setting the base case is essential when writing recursive functions.</p>
+                    </div>
+                    <a href="https://github.com/JeffAlberto" target="_blank" class="inline-flex items-center gap-1 mt-5 text-accent font-medium hover:underline">
+                        View on GitHub <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-gray-50 rounded-2xl p-7 sm:p-8 hover:shadow-md transition border border-gray-100">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+                        <h3 class="text-xl font-bold text-slate-900">CC104 Personal Portfolio Website</h3>
+                        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">HTML · CSS · Tailwind</span>
+                    </div>
+                    <div class="space-y-2 text-slate-600">
+                        <p><strong class="text-slate-800">Problem:</strong> Create a fully responsive personal portfolio website for my CC104 final project.</p>
+                        <p><strong class="text-slate-800">Key Features:</strong> Responsive layout, functional navigation, modern UI with Tailwind CSS</p>
+                        <p><strong class="text-slate-800">Challenge:</strong> Creating a clean, professional design that works well on all devices.</p>
+                        <p><strong class="text-slate-800">Learned:</strong> Using modern CSS frameworks and responsive design principles is essential.</p>
+                    </div>
+                    <a href="https://github.com/JeffAlberto/Jeffalberto.github.io" target="_blank" class="inline-flex items-center gap-1 mt-5 text-accent font-medium hover:underline">
+                        View Repository <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOBBIES ==================== -->
+    <section id="hobbies" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="mb-12">
+                <p class="text-accent font-semibold tracking-widest text-sm uppercase mb-2">Lifestyle</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">My Hobbies</h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-5">
+                <div class="bg-white px-8 py-4 rounded-xl shadow-sm text-slate-700 font-medium flex items-center gap-3 hover:shadow-md transition">
+                    <span class="text-2xl">🏀</span> Basketball
+                </div>
+                <div class="bg-white px-8 py-4 rounded-xl shadow-sm text-slate-700 font-medium flex items-center gap-3 hover:shadow-md transition">
+                    <span class="text-2xl">🎮</span> Playing Video Games
+                </div>
+                <div class="bg-white px-8 py-4 rounded-xl shadow-sm text-slate-700 font-medium flex items-center gap-3 hover:shadow-md transition">
+                    <span class="text-2xl">💻</span> Studying Programming
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <div class="mb-12">
+                <p class="text-accent font-semibold tracking-widest text-sm uppercase mb-2">Contact</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Get In Touch</h2>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-10 shadow-sm">
+                <p class="text-xl font-bold text-slate-900 mb-6">Jeff Lawrence T. Alberto</p>
+                
+                <div class="space-y-3 text-slate-600">
+                    <p>
+                        <span class="font-medium text-slate-800">Email:</span> 
+                        <a href="mailto:Jefftejada935@gmail.com" class="text-accent hover:underline">Jefftejada935@gmail.com</a>
+                    </p>
+                    <p>
+                        <span class="font-medium text-slate-800">Phone:</span> 09157704248
+                    </p>
+                    <p>
+                        <span class="font-medium text-slate-800">GitHub:</span> 
+                        <a href="https://github.com/JeffAlberto" target="_blank" class="text-accent hover:underline">github.com/JeffAlberto</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-7 text-sm">
+        <p>© 2026 Jeff Lawrence T. Alberto · CC104 Final Portfolio Project</p>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const spans = menuBtn.querySelectorAll('span');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            spans[0].classList.toggle('rotate-45');
+            spans[0].classList.toggle('translate-y-2');
+            spans[1].classList.toggle('opacity-0');
+            spans[2].classList.toggle('-rotate-45');
+            spans[2].classList.toggle('-translate-y-2');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                spans[0].classList.remove('rotate-45', 'translate-y-2');
+                spans[1].classList.remove('opacity-0');
+                spans[2].classList.remove('-rotate-45', '-translate-y-2');
+            });
+        });
+    </script>
 </body>
 </html>
