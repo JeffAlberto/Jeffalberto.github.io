@@ -1,16 +1,28 @@
 # Jeff Lawrence T. Alberto — Portfolio
 
-> BS Computer Science Student | CATSU
+**BS Computer Science Student | Catanduanes State University (CATSU)**
 
-## 📌 About
-Personal portfolio website showcasing my skills, projects, and contact information. Built as part of my web development coursework.
+Live Website: [https://jeffalberto.github.io/](https://jeffalberto.github.io/)
 
-## 🛠️ Technologies Used
-- **HTML5** — Semantic structure
-- **CSS3** — Responsive design, Flexbox, Grid
-- **JavaScript** — Mobile navigation
-- **GitHub Pages** — Deployment
+---
 
-## 📁 File Structure
+## About This Project
 
-📹 **Presentation Video:** [https://youtu.be/PbuLc0YXuSk?si=b8JSW5AmHteKjWq ]
+This is my **CC104 Final Portfolio Project** — a fully responsive personal portfolio website built to showcase my skills, projects, and growth as a Computer Science student.
+
+### Features
+- Clean and modern UI
+- Fully responsive design (desktop + mobile)
+- Smooth navigation
+- Project showcase with problem–solution format
+- Contact information
+
+### Technologies Used
+- **HTML5** – Semantic structure
+- **Tailwind CSS** – Utility-first styling & responsive design
+- **JavaScript** – Mobile navigation toggle
+- **GitHub Pages** – Deployment
+
+---
+
+## Project Structure
