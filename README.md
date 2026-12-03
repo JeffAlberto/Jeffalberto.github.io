@@ -13,13 +13,13 @@ This is my **CC104 Final Portfolio Project** — a fully responsive personal por
 ### Features
 - Clean and modern UI
 - Fully responsive design (desktop + mobile)
-- Smooth navigation
+- Smooth navigation with mobile menu
 - Project showcase with problem–solution format
 - Contact information
 
 ### Technologies Used
 - **HTML5** – Semantic structure
-- **Tailwind CSS** – Utility-first styling & responsive design
+- **CSS3** – Custom styling, Flexbox, Media Queries
 - **JavaScript** – Mobile navigation toggle
 - **GitHub Pages** – Deployment
 
